@@ -1,0 +1,77 @@
+[gd_scene load_steps=11 format=3 uid="uid://dnhi28kw6ul01"]
+
+[ext_resource type="Texture2D" uid="uid://da0t1axwj34oo" path="res://Warrior_Blue.png" id="1_6m4ov"]
+[ext_resource type="Script" path="res://PlayerMovment.gd" id="1_r0gae"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wohyb"]
+atlas = ExtResource("1_6m4ov")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kmxo"]
+atlas = ExtResource("1_6m4ov")
+region = Rect2(192, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xlgb6"]
+atlas = ExtResource("1_6m4ov")
+region = Rect2(384, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_487sl"]
+atlas = ExtResource("1_6m4ov")
+region = Rect2(576, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c20x7"]
+atlas = ExtResource("1_6m4ov")
+region = Rect2(768, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bv6hu"]
+atlas = ExtResource("1_6m4ov")
+region = Rect2(960, 0, 192, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y03iw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wohyb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5kmxo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xlgb6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_487sl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c20x7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bv6hu")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 6.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ituux"]
+
+[node name="Node" type="Node"]
+
+[node name="Node3D" type="Node3D" parent="."]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+script = ExtResource("1_r0gae")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="Node3D/CharacterBody3D"]
+sprite_frames = SubResource("SpriteFrames_y03iw")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.260387
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/CharacterBody3D"]
+transform = Transform3D(0.5, 0, 0, 0, 0.7, 0, 0, 0, 0.2, 0, 0.0719915, 0)
+shape = SubResource("BoxShape3D_ituux")
+
+[node name="Camera3D" type="Camera3D" parent="Node3D/CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 3.5, 5)

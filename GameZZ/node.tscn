@@ -1,0 +1,99 @@
+[gd_scene load_steps=15 format=3 uid="uid://8n8xjuum1p7d"]
+
+[ext_resource type="PackedScene" uid="uid://d34nbnppvp8qs" path="res://player_body.tscn" id="1_p1lox"]
+[ext_resource type="Texture2D" uid="uid://d14v03pbin3ob" path="res://WALL.png" id="1_s1t1t"]
+[ext_resource type="Texture2D" uid="uid://30h7v4byb1n7" path="res://FLOOR.png" id="2_7hvb4"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mv0ks"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_2xm3k"]
+sky_material = SubResource("ProceduralSkyMaterial_mv0ks")
+
+[sub_resource type="Environment" id="Environment_68i0y"]
+background_mode = 2
+sky = SubResource("Sky_2xm3k")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_scajy"]
+albedo_texture = ExtResource("2_7hvb4")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1l0ci"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_yq3sw"]
+data = PackedVector3Array(1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, -1, 0, -1, 1, 0, -1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_76vgw"]
+albedo_texture = ExtResource("1_s1t1t")
+uv1_scale = Vector3(7, 1.5, 7)
+uv1_offset = Vector3(0, -0.055, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nxekp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kj876"]
+albedo_texture = ExtResource("1_s1t1t")
+uv1_scale = Vector3(7, 1.5, 7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1i0i5"]
+albedo_texture = ExtResource("1_s1t1t")
+uv1_scale = Vector3(7, 1.5, 7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ydsg"]
+albedo_texture = ExtResource("1_s1t1t")
+uv1_scale = Vector3(7, 1.5, 7)
+uv1_offset = Vector3(0, -0.05, 0)
+
+[node name="Main" type="Node"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_68i0y")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866024, -0.433016, 0.250001, 0, 0.499998, 0.866026, -0.500003, 0.749999, -0.43301, 9.88597, 178.65, -0.953087)
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+shadow_blur = 5.949
+
+[node name="World" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="World"]
+transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_scajy")
+mesh = SubResource("PlaneMesh_1l0ci")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="World/Floor"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Floor/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_yq3sw")
+
+[node name="Walls" type="Node" parent="World"]
+
+[node name="Wall1" type="MeshInstance3D" parent="World/Walls"]
+transform = Transform3D(-1, 8.74228e-07, 0, -8.74228e-08, -10, 0, 0, 0, 40, 20, 5, 0)
+material_override = SubResource("StandardMaterial3D_76vgw")
+mesh = SubResource("BoxMesh_nxekp")
+skeleton = NodePath("../../Floor")
+
+[node name="Wall2" type="MeshInstance3D" parent="World/Walls"]
+transform = Transform3D(-4.37114e-08, 1.13687e-13, 40, -8.74228e-08, -10, -2.8185e-21, 1, -8.74228e-07, 1.74846e-06, 0, 5, 20)
+material_override = SubResource("StandardMaterial3D_kj876")
+mesh = SubResource("BoxMesh_nxekp")
+skeleton = NodePath("../../Floor")
+
+[node name="Wall3" type="MeshInstance3D" parent="World/Walls"]
+transform = Transform3D(-1, 8.74228e-07, -6.99382e-06, -8.74228e-08, -10, -3.0571e-13, -1.74846e-07, 7.64274e-14, 40, -20, 5, 0)
+material_override = SubResource("StandardMaterial3D_1i0i5")
+mesh = SubResource("BoxMesh_nxekp")
+skeleton = NodePath("../../Floor")
+
+[node name="Wall4" type="MeshInstance3D" parent="World/Walls"]
+transform = Transform3D(1.31134e-07, 0, 40, -8.74228e-08, -10, 4.58564e-13, 1, -8.74228e-07, -5.24536e-06, 0, 5, -20)
+material_override = SubResource("StandardMaterial3D_8ydsg")
+mesh = SubResource("BoxMesh_nxekp")
+skeleton = NodePath("../../Floor")
+
+[node name="PlayerBody" parent="." instance=ExtResource("1_p1lox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)

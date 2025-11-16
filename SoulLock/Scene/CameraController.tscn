@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://dycy4inbp68r8"]
+
+[ext_resource type="Script" path="res://Script/CameraController.gd" id="1_8dr3i"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4kkx8"]
+radius = 0.1
+
+[node name="CameraController" type="SpringArm3D"]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 2, 0)
+shape = SubResource("SphereShape3D_4kkx8")
+spring_length = 5.0
+script = ExtResource("1_8dr3i")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0.0358971, 5.59808)

@@ -1,0 +1,7 @@
+ea4bc82a6ad023ab7ee23ee620429895
+::res://::1728599416
+icon.svg::CompressedTexture2D::2306820414731670740::1725210739::1728599418::1::::<><>::
+Main.tscn::PackedScene::5648976605140990252::1726952711::0::1::::<><>::uid://74o83plrxxtk::::res://icon.svg<>uid://dnhi28kw6ul01::::res://Player.tscn
+Player.tscn::PackedScene::8086703364790110824::1726952711::0::1::::<><>::uid://da0t1axwj34oo::::res://Warrior_Blue.png<>res://PlayerMovment.gd
+PlayerMovment.gd::GDScript::-1::1726948236::0::1::::<>CharacterBody3D<>::
+Warrior_Blue.png::CompressedTexture2D::7212071584978130126::1726937470::1728599418::1::::<><>::

@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://w625k8uaxie1"]
+
+[ext_resource type="Script" path="res://Script/CharacterBody3D.gd" id="1_8hi0l"]
+[ext_resource type="PackedScene" uid="uid://dycy4inbp68r8" path="res://Scene/CameraController.tscn" id="2_mrg60"]
+[ext_resource type="PackedScene" uid="uid://h160l165hycv" path="res://Scene/PlayerCharacter.tscn" id="2_xnjrt"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_akpoh"]
+
+[node name="CharacterBody3D" type="CharacterBody3D"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+script = ExtResource("1_8hi0l")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_akpoh")
+
+[node name="godette" parent="." instance=ExtResource("2_xnjrt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="CameraController" parent="." instance=ExtResource("2_mrg60")]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 0.8, 0)

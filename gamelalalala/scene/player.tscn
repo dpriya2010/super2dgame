@@ -1,0 +1,95 @@
+[gd_scene load_steps=15 format=3 uid="uid://c1xbb1ckfo1un"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_4u8v8"]
+[ext_resource type="Material" uid="uid://btnyd4qnok27l" path="res://material/goblin_hands.tres" id="2_hshl7"]
+[ext_resource type="Texture2D" uid="uid://dpbc7112tvyf" path="res://resources/block_icons/dirt.png" id="5_4ij6j"]
+[ext_resource type="Texture2D" uid="uid://cvr0m5wm62nii" path="res://resources/block_icons/grass.png" id="6_600ax"]
+[ext_resource type="Texture2D" uid="uid://bbkiocmfj7n1v" path="res://resources/block_icons/ice.png" id="7_27joy"]
+[ext_resource type="Texture2D" uid="uid://cxcy6hr7d0ff4" path="res://resources/block_icons/leave.png" id="8_5upvg"]
+[ext_resource type="Texture2D" uid="uid://dbr70nfeq5npo" path="res://resources/block_icons/mossy_stone_brick.png" id="9_bid61"]
+[ext_resource type="Texture2D" uid="uid://ba3k3kd2fu63h" path="res://resources/block_icons/terracotta_bricks.png" id="10_tbpd5"]
+[ext_resource type="Texture2D" uid="uid://cxg3wo78jh66i" path="res://resources/Croasshairmcc.png" id="12_745k5"]
+[ext_resource type="Texture2D" uid="uid://wtfhcew6jcsa" path="res://resources/block_icons/stone.png" id="13_txm84"]
+[ext_resource type="Texture2D" uid="uid://bkmnrj0iixo8w" path="res://resources/block_icons/stone_brick.png" id="14_0g8hu"]
+[ext_resource type="Texture2D" uid="uid://c8m18ercjlt0l" path="res://resources/block_icons/wood.png" id="16_q6afq"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_l0fti"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_i2w6t"]
+height = 1.5
+
+[node name="player" type="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("1_4u8v8")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+target_position = Vector3(0, -4, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Camera3D"]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.4, 0.3, -0.3, -0.4)
+material_override = ExtResource("2_hshl7")
+mesh = SubResource("BoxMesh_l0fti")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Camera3D"]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.4, -0.45, -0.3, -0.4)
+material_override = ExtResource("2_hshl7")
+mesh = SubResource("BoxMesh_l0fti")
+skeleton = NodePath("../..")
+
+[node name="Hotbar" type="ItemList" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+item_count = 9
+max_columns = 20
+icon_scale = 0.5
+item_0/text = "Dirt"
+item_0/icon = ExtResource("5_4ij6j")
+item_1/text = "Grass"
+item_1/icon = ExtResource("6_600ax")
+item_2/text = "Ice"
+item_2/icon = ExtResource("7_27joy")
+item_3/text = "Leaf"
+item_3/icon = ExtResource("8_5upvg")
+item_4/text = "Mossy Stone Brick"
+item_4/icon = ExtResource("9_bid61")
+item_5/text = "Stone"
+item_5/icon = ExtResource("13_txm84")
+item_6/text = "Stone Brick"
+item_6/icon = ExtResource("14_0g8hu")
+item_7/text = "Terracotta Brick"
+item_7/icon = ExtResource("10_tbpd5")
+item_8/text = "Wood"
+item_8/icon = ExtResource("16_q6afq")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Control"]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("12_745k5")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="."]
+height = 1.8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_i2w6t")

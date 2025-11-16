@@ -1,0 +1,113 @@
+[gd_scene load_steps=14 format=3 uid="uid://cqet8byc75fq0"]
+
+[ext_resource type="Script" path="res://UI.gd" id="1_7f1ht"]
+[ext_resource type="Texture2D" uid="uid://bqsp348sysbly" path="res://Punch_Animation.png" id="1_tyd20"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nkmf6"]
+atlas = ExtResource("1_tyd20")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aay5e"]
+atlas = ExtResource("1_tyd20")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5r8kb"]
+atlas = ExtResource("1_tyd20")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tvfnf"]
+atlas = ExtResource("1_tyd20")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dk660"]
+atlas = ExtResource("1_tyd20")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7j2pu"]
+atlas = ExtResource("1_tyd20")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxtpc"]
+atlas = ExtResource("1_tyd20")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_clr3e"]
+atlas = ExtResource("1_tyd20")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sv8pn"]
+atlas = ExtResource("1_tyd20")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m3oj5"]
+atlas = ExtResource("1_tyd20")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_75e8b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nkmf6")
+}],
+"loop": false,
+"name": &"Fist_Idle",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aay5e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5r8kb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tvfnf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dk660")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7j2pu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wxtpc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_clr3e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sv8pn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m3oj5")
+}],
+"loop": true,
+"name": &"Fist_Punching",
+"speed": 24.0
+}]
+
+[node name="ui" type="CanvasLayer"]
+script = ExtResource("1_7f1ht")
+
+[node name="Weapons" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(269, 466)
+scale = Vector2(18.0313, 15.625)
+sprite_frames = SubResource("SpriteFrames_75e8b")
+animation = &"Fist_Idle"
+autoplay = "Fist_Idle"
+
+[node name="UI_BASE" type="ColorRect" parent="."]
+texture_filter = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -576.0
+offset_top = -91.0
+offset_right = 576.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_default_cursor_shape = 8
+color = Color(1, 0, 0, 1)
